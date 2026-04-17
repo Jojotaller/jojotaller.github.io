@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inspección Vehicular</title>
+  <style>
+    body { font-family: Arial; margin: 20px; background: #f5f5f5; }
+    .card { background: white; padding: 15px; margin-bottom: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);} 
+    h2 { margin-top: 0; }
+    .item { margin-bottom: 12px; padding: 10px; border-bottom: 1px solid #eee; }
+    input, select, textarea { width: 100%; padding: 8px; margin-top: 5px; border-radius: 6px; border: 1px solid #ccc; }
+    .preview { margin-top: 8px; max-width: 100%; border-radius: 8px; display: none; }
+    button { padding: 10px; border: none; border-radius: 8px; background: #007bff; color: white; cursor: pointer; width: 100%; }
+  </style>
+</head>
+<body>
+
+<h1>🔧 Inspección Pre-Compra</h1>
+
+<div class="card">
+  <h2>Datos Generales</h2>
+  <input placeholder="Nombre del cliente">
+  <input placeholder="VIN">
+  <input placeholder="Marca / Modelo / Año">
+  <input placeholder="Kilometraje">
+</div>
+
+<script>
+function itemHTML(texto, index){
+  return `
+    <div class="item">
+      <label>${texto}</label>
+      <select>
+        <option>Excelente</option>
+        <option>Bueno</option>
+        <option>Falla</option>
+      </select>
+      <textarea placeholder="Comentarios"></textarea>
+      <input type="file" accept="image/*" onchange="previewImage(event, ${index})">
+      <img id="preview-${index}" class="preview" />
+    </div>
+  `;
+}
+
+function previewImage(event, index) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = document.getElementById(`preview-${index}`);
+    img.src = e.target.result;
+    img.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+</script>
+
+<div class="card" id="escaneo"><h2>Escaneo computarizado</h2></div>
+<div class="card" id="motor"><h2>Bahía de Motor</h2></div>
+<div class="card" id="transmision"><h2>Transmisión y dirección</h2></div>
+<div class="card" id="estructura"><h2>Verificación estructural del vehículo</h2></div>
+<div class="card" id="frenos"><h2>Sistema de frenos y suspensión</h2></div>
+<div class="card" id="secundarios"><h2>Sistemas secundarios</h2></div>
+
+<script>
+let escaneo = [
+"Escaneo de todos los módulos del vehículo",
+"Revisión de última fecha de borrado de códigos",
+"Verificación de fallos de encendido",
+"Corroboración de KM o millas en módulos",
+"Verificación de VIN en módulos",
+"Funcionamiento de testigos de tablero"
+];
+
+let motor = [
+"Fugas de aceite",
+"Comprobación de número de motor",
+"Sistema de enfriamiento",
+"Estado de aceite",
+"Revisión de líquido de frenos",
+"Revisión de filtro de aire",
+"Revisión de soportes de motor",
+"Revisión de marco de radiador y estructura",
+"Revisión de fajas de accesorios",
+"Revisión de conectores de luz delantera",
+"Sonido de motor"
+];
+
+let transmision = [
+"Revisión de fugas",
+"Estado de líquido de transmisión",
+"Revisión de fugas en ejes",
+"Revisión de botas de flechas",
+"Revisión de eje cardán (si aplica)",
+"Revisión de caja de transferencia (si aplica)",
+"Revisión de fugas de diferencial (si aplica)",
+"Inspección de líquido de dirección (si aplica)",
+"Revisión de terminales de dirección y barra estabilizadora",
+"Revisión de cremallera de dirección",
+"Inspección de juego en dirección"
+];
+
+let estructura = [
+"Revisión frontal y alineamiento",
+"Inspección de puente delantero",
+"Estado de marco de radiador y guardafangos",
+"Deformación en cajuela"
+];
+
+let frenos = [
+"Estado de fricciones delanteras",
+"Estado de discos delanteros",
+"Estado de mordazas delanteras",
+"Estado de fricciones traseras",
+"Estado de tambores traseros (si aplica)",
+"Revisión de líneas de freno",
+"Ruidos al frenar",
+"Amortiguadores delanteros",
+"Amortiguadores traseros",
+"Desgaste de llantas",
+"Juego en ruedas",
+"Condición de neumáticos"
+];
+
+let secundarios = [
+"Sistema de entrada sin llave",
+"Cierre central",
+"Bloqueo de puertas",
+"Ventanas eléctricas",
+"Aire acondicionado",
+"Sistema de infoentretenimiento",
+"Accesorios reglamentarios"
+];
+
+let contador = 0;
+function render(lista, id){
+  let cont = document.getElementById(id);
+  lista.forEach(item => {
+    cont.innerHTML += itemHTML(item, contador);
+    contador++;
+  });
+}
+
+render(escaneo, "escaneo");
+render(motor, "motor");
+render(transmision, "transmision");
+render(estructura, "estructura");
+render(frenos, "frenos");
+render(secundarios, "secundarios");
+</script>
+
+<div class="card">
+  <h2>Diagnóstico Final</h2>
+  <select>
+    <option>🟢 Recomendado comprar</option>
+    <option>🟡 Comprar con negociación</option>
+    <option>🔴 No recomendado</option>
+  </select>
+  <textarea placeholder="Recomendación"></textarea>
+</div>
+
+<button onclick="guardar()">Guardar Inspección</button>
+
+<script>
+function guardar() {
+  alert('Inspección guardada (siguiente paso: guardar datos + fotos)');
+}
+</script>
+
+</body>
+</html>
